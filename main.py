@@ -1,13 +1,15 @@
 """The Cold-Email Subject Line Formula — make.fun entry generator (stdlib only)."""
 import os
 
-ENTRY = 'Formula: {company} and {problem}? Example: Acme and onboarding? Worth a look?'
+ENTRY = 'Formula: {company}: {trigger} — {stale detail} still live? Example: Acme: 3 new hires — old onboarding email still live?'
 
 
 def self_check(entry):
     """Assert the brief constraints for this entry."""
     assert 1 <= len(entry) <= 280
-    assert 'Formula:' in entry and 'Example:' in entry
+    assert len(entry.split()) < 40, len(entry.split())
+    for slot in ('{company}', '{trigger}', '{stale detail}'):
+        assert slot in entry, slot
     return True
 
 
