@@ -1,7 +1,7 @@
 """The Cold-Email Subject Line Formula — make.fun entry generator (stdlib only)."""
 import os
 
-ENTRY = 'Formula: {company}: {trigger} — {stale detail} still live? Example: Acme: 3 new hires — old onboarding email still live?'
+ENTRY = "Formula: {company}: {trigger} — {stale detail} still live? Worth fixing? Example: Acme: 3 new Austin hires — 'Day 1 at Beta' onboarding email still live? Worth fixing?"
 
 
 def self_check(entry):
@@ -10,6 +10,9 @@ def self_check(entry):
     assert len(entry.split()) < 40, len(entry.split())
     for slot in ('{company}', '{trigger}', '{stale detail}'):
         assert slot in entry, slot
+    assert entry.count('Worth fixing?') == 2
+    assert 'Acme' in entry and 'Austin' in entry
+    assert '\n' not in entry
     return True
 
 
